@@ -1383,60 +1383,86 @@ async function signOut() {
 // 15. INITIALISE APP AND RESTORE LOGIN
 // ======================================================
 
+
 async function initialiseApp() {
+
+  // Check Supabase configuration
   if (
-    SUPABASE_URL === "https://qrljicllviefhhaifgcb.supabase.co" ||
-    SUPABASE_KEY === "sb_publishable_dpP_lK1TEUkHQbwGj4kY3w_WbAQxmzL"
+    !SUPABASE_URL ||
+    !SUPABASE_KEY ||
+    SUPABASE_URL.includes("https://qrljicllviefhhaifgcb.supabase.co") ||
+    SUPABASE_KEY.includes("sb_publishable_dpP_lK1TEUkHQbwGj4kY3w_WbAQxmzL")
   ) {
     showWelcome();
+    console.error("Supabase credentials are missing.");
     return;
   }
 
+  // Check Supabase library
   if (!window.supabase) {
     showWelcome();
     alert("Could not load the Supabase library. Check your internet connection.");
     return;
   }
 
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  try {
+    // Connect to Supabase
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-  const { data, error } = await db.auth.getSession();
+    console.log("Supabase connected successfully!");
 
-  if (error) {
-    console.error(error);
-    showWelcome();
-    return;
-  }
+    // Get existing login session
+    const { data, error } = await db.auth.getSession();
 
-  currentUser = data.session?.user || null;
+    if (error) {
+      console.error(error);
+      showWelcome();
+      return;
+    }
 
-  db.auth.onAuthStateChange(async (event, session) => {
-    if (event === "SIGNED_OUT") {
-      currentUser = null;
-      currentFamilyId = null;
-      currentRole = null;
+    currentUser = data.session?.user || null;
+
+    // Listen for sign-out
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentFamilyId = null;
+        currentRole = null;
+        showWelcome();
+      }
+    });
+
+    if (!currentUser) {
+      showWelcome();
+      return;
+    }
+
+    // Process pending family account action
+    const actionProcessed = await processPendingAction(currentUser);
+
+    if (actionProcessed) return;
+
+    // Restore family membership
+    const hasFamily = await loadFamilyMembership();
+
+    if (hasFamily) {
+      await openDashboard();
+    } else {
       showWelcome();
     }
-  });
 
-  if (!currentUser) {
+  } catch (error) {
+    console.error("Supabase initialization failed:", error);
     showWelcome();
-    return;
-  }
-
-  const actionProcessed = await processPendingAction(currentUser);
-  if (actionProcessed) return;
-
-  const hasFamily = await loadFamilyMembership();
-
-  if (hasFamily) {
-    await openDashboard();
-  } else {
-    showWelcome();
+    alert("Supabase connection error: " + error.message);
   }
 }
 
 initialiseApp();
+
 </script>
 
 </body>
