@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | EduVibe</title>
+
+    <meta name="description"
+        content="Explore projects created by EduVibe, including GroceryMate and other innovative digital projects.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+            background: #0a0f1c;
+            color: white;
+        }
+
+        .projects-hero {
+            text-align: center;
+            padding: 85px 7% 45px;
+        }
+
+        .projects-hero span {
+            color: #4db8ff;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .projects-hero h1 {
+            font-size: 46px;
+            margin: 18px 0;
+        }
+
+        .projects-hero p {
+            color: #aeb8ca;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .projects-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 7% 100px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            text-decoration: none;
+            color: white;
+            background: #121c30;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 22px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-9px);
+            border-color: #1683ff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-preview {
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(135deg, #102b39, #153c4a);
+            position: relative;
+        }
+
+        .grocery-logo {
+            font-size: 85px;
+        }
+
+        .project-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #1683ff;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .project-info {
+            padding: 28px;
+        }
+
+        .project-info h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #aeb8ca;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: #4db8ff;
+            font-weight: 700;
+        }
+
+        .coming-soon {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .coming-soon:hover {
+            transform: none;
+            border-color: rgba(255,255,255,0.1);
+            box-shadow: none;
+        }
+
+        @media(max-width: 768px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-hero h1 {
+                font-size: 34px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="EduVibe Logo">
+            <span>EduVibe</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="quizzes.html">Quizzes</a>
+            <a href="student-tools.html">Student Tools</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="projects-hero">
+
+        <span>EXPLORE OUR WORK</span>
+
+        <h1>Our Projects 🚀</h1>
+
+        <p>
+            Discover innovative projects, useful applications,
+            and digital experiences developed under EduVibe.
+            Explore what we are building!
+        </p>
+
+    </section>
+
+
+    <!-- PROJECTS GRID -->
+
+    <section class="projects-container">
+
+
+        <!-- GROCERYMATE -->
+
+        <a href="grocerymate.html" class="project-card">
+
+            <div class="project-preview">
+
+                <span class="project-label">
+                    FIRST PROJECT
+                </span>
+
+                <div class="grocery-logo">
+                    🛒
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <h2>GroceryMate</h2>
+
+                <p>
+                    Make grocery shopping easier with GroceryMate.
+                    Organize your shopping list, manage items,
+                    and keep your family connected through one
+                    simple application.
+                </p>
+
+                <span class="project-link">
+                    Explore GroceryMate →
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- FUTURE PROJECT -->
+
+        <div class="project-card coming-soon">
+
+            <div class="project-preview">
+
+                <span class="project-label">
+                    COMING SOON
+                </span>
+
+                <div class="grocery-logo">
+                    💡
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <h2>More Projects</h2>
+
+                <p>
+                    More creative applications, digital tools,
+                    and innovative ideas are currently in development.
+                </p>
+
+                <span class="project-link">
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 EduVibe. All rights reserved.</p>
+
+        <p>Learn Smarter. Understand Better. Go Further.</p>
+
+    </footer>
+
+</body>
+</html>
