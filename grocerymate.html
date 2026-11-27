@@ -1027,6 +1027,8 @@ async function signOut() {
     alert("Could not sign out: " + error.message);
     return;
   }
+  localStorage.removeItem(PENDING_ACTION_KEY);
+localStorage.removeItem(PENDING_CODE_KEY);
 
   currentUser = null;
   currentFamilyId = null;
@@ -1071,10 +1073,21 @@ async function initialiseApp() {
   try {
 
     // Connect to Supabase.
-    db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+    
+db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storage: window.localStorage,
+      storageKey: "grocerymate_supabase_session"
+    }
+  }
+);
+
 
     console.log("Supabase client initialized successfully!");
 
@@ -1103,18 +1116,29 @@ async function initialiseApp() {
     }
 
     // Process a pending family creation or joining action.
-    const actionProcessed = await processPendingAction(currentUser);
+    
+// First, check whether this user already belongs
+// to a family.
+const hasFamily = await loadFamilyMembership();
 
-    if (actionProcessed) return;
+if (hasFamily) {
+  // Membership already exists. Do not create
+  // or join another family unnecessarily.
+  localStorage.removeItem(PENDING_ACTION_KEY);
+  localStorage.removeItem(PENDING_CODE_KEY);
 
-    // Restore existing family membership.
-    const hasFamily = await loadFamilyMembership();
+  await openDashboard();
+  return;
+}
 
-    if (hasFamily) {
-      await openDashboard();
-    } else {
-      showWelcome();
-    }
+// Only process a pending action if the user
+// does not already have a family.
+const actionProcessed = await processPendingAction(currentUser);
+
+if (actionProcessed) return;
+
+// No existing membership or pending action.
+showWelcome();
 
   } catch (error) {
     console.error("Supabase initialization failed:", error);
