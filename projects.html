@@ -9,12 +9,11 @@
     <title>Projects | EduVibe</title>
 
     <meta name="description"
-        content="Explore projects created by EduVibe, including GroceryMate and other innovative digital projects.">
+        content="Explore projects created by EduVibe, including GroceryMate and TravelMate.ai, innovative digital applications built by Krishan Kalia.">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
-
         body {
             background: #0a0f1c;
             color: white;
@@ -73,13 +72,22 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background:
-                linear-gradient(135deg, #102b39, #153c4a);
+            background: linear-gradient(135deg, #102b39, #153c4a);
             position: relative;
         }
 
         .grocery-logo {
             font-size: 85px;
+        }
+
+        /* TravelMate Theme */
+        .travel-preview {
+            background: linear-gradient(135deg, #071d25, #123e48, #17616a);
+        }
+
+        .travel-preview .grocery-logo {
+            font-size: 90px;
+            filter: drop-shadow(0 8px 18px rgba(0,0,0,0.3));
         }
 
         .project-label {
@@ -91,6 +99,11 @@
             border-radius: 30px;
             font-size: 12px;
             font-weight: 700;
+        }
+
+        .travel-label {
+            background: #11a99b;
+            color: white;
         }
 
         .project-info {
@@ -134,7 +147,6 @@
                 font-size: 34px;
             }
         }
-
     </style>
 </head>
 
@@ -217,7 +229,47 @@
         </a>
 
 
-        <!-- FUTURE PROJECT -->
+        <!-- TRAVELMATE.AI -->
+
+        <a href="https://krishan-travelmate-live-dtunf36od-krishankalia30.vercel.app"
+           class="project-card"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <div class="project-preview travel-preview">
+
+                <span class="project-label travel-label">
+                    NEW PROJECT
+                </span>
+
+                <div class="grocery-logo">
+                    🌍
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <h2>TravelMate</h2>
+
+                <p>
+                    Plan smarter journeys with TravelMate.ai.
+                    Generate AI-powered travel itineraries,
+                    discover attractions and restaurants,
+                    explore destinations on interactive maps,
+                    and organize trips according to your budget.
+                </p>
+
+                <span class="project-link">
+                    Explore TravelMate →
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- COMING SOON -->
 
         <div class="project-card coming-soon">
 
@@ -228,22 +280,23 @@
                 </span>
 
                 <div class="grocery-logo">
-                    💡
+                    🚀
                 </div>
 
             </div>
 
             <div class="project-info">
 
-                <h2>More Projects</h2>
+                <h2>More Projects Coming Soon</h2>
 
                 <p>
-                    More creative applications, digital tools,
-                    and innovative ideas are currently in development.
+                    We're working on exciting new ideas and
+                    innovative digital experiences.
+                    Stay tuned for more projects from EduVibe!
                 </p>
 
                 <span class="project-link">
-                    Coming Soon
+                    Stay Tuned ✨
                 </span>
 
             </div>
@@ -253,16 +306,6 @@
 
     </section>
 
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>© 2026 EduVibe. All rights reserved.</p>
-
-        <p>Learn Smarter. Understand Better. Go Further.</p>
-
-    </footer>
-
 </body>
+
 </html>
