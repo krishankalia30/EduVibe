@@ -9,7 +9,7 @@
     <title>Projects | EduVibe</title>
 
     <meta name="description"
-        content="Explore projects created by EduVibe, including GroceryMate and TravelMate.ai, innovative digital applications built by Krishan Kalia.">
+        content="Explore EduVibe projects including GroceryMate, TravelMate and AI Fitness Coach, innovative applications built by Krishan Kalia.">
 
     <link rel="stylesheet" href="style.css">
 
@@ -90,6 +90,21 @@
             filter: drop-shadow(0 8px 18px rgba(0,0,0,0.3));
         }
 
+        /* AI Fitness Coach Theme */
+        .fitness-preview {
+            background: linear-gradient(135deg, #160d2e, #30205c, #542b83);
+        }
+
+        .fitness-preview .grocery-logo {
+            font-size: 90px;
+            filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+        }
+
+        .fitness-label {
+            background: #9562e8;
+            color: white;
+        }
+
         .project-label {
             position: absolute;
             top: 20px;
@@ -125,6 +140,14 @@
         .project-link {
             color: #4db8ff;
             font-weight: 700;
+        }
+
+        .fitness-link {
+            color: #bd9aff;
+        }
+
+        .project-card:hover .fitness-link {
+            color: #d4bcff;
         }
 
         .coming-soon {
@@ -262,6 +285,45 @@
 
                 <span class="project-link">
                     Explore TravelMate →
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <!-- AI FITNESS COACH -->
+
+        <a href="https://ai-fitness-coach-5313ta7yt-krishankalia30.vercel.app/"
+           class="project-card"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <div class="project-preview fitness-preview">
+
+                <span class="project-label fitness-label">
+                    NEW PROJECT
+                </span>
+
+                <div class="grocery-logo">
+                    💪
+                </div>
+
+            </div>
+
+            <div class="project-info">
+
+                <h2>AI Fitness Coach</h2>
+
+                <p>
+                    Take your fitness journey to the next level
+                    with AI-powered workout guidance, personalized
+                    nutrition and meal planning, food photo analysis,
+                    and fitness progress tracking.
+                </p>
+
+                <span class="project-link fitness-link">
+                    Explore AI Fitness Coach →
                 </span>
 
             </div>
